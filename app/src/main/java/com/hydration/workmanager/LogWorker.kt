@@ -8,10 +8,14 @@ import androidx.work.WorkerParameters
 class LogWorker(context: Context, workerParams: WorkerParameters) : Worker(context, workerParams) {
 
     override fun doWork(): Result {
-        // Le message à afficher dans les logs
-        Log.d("WorkManager", "Bonjour depuis WorkManager ! 👋")
+        android.widget.Toast.makeText(
+            applicationContext,
+            "Bonjour depuis WorkManager 👋",
+            android.widget.Toast.LENGTH_LONG
+        ).show()
 
-        // Retourner un résultat de succès
+        Log.d("WorkManager", "Bonjour depuis WorkManager ! 👋")
         return Result.success()
     }
+
 }
